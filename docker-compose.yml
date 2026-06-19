@@ -1,0 +1,14 @@
+services:
+  agents-panel:
+    build: .
+    ports:
+      - "3005:3005"
+    env_file:
+      - .env
+    networks:
+      - messaging
+    restart: unless-stopped
+
+networks:
+  messaging:
+    external: true

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agents Panel</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="login-view" class="panel hidden">
+      <h1>Agents Panel</h1>
+      <p class="muted">Gerencie agentes conectados ao chatwoot-bridge</p>
+      <form id="login-form">
+        <label>Usuário<input name="username" autocomplete="username" required /></label>
+        <label>Senha<input name="password" type="password" autocomplete="current-password" required /></label>
+        <button type="submit">Entrar</button>
+        <p id="login-error" class="error hidden"></p>
+      </form>
+    </div>
+
+    <div id="app-view" class="hidden">
+      <header class="header">
+        <div>
+          <h1>Agents Panel</h1>
+          <p class="muted">Ligar/desligar IA e cadastrar canais</p>
+        </div>
+        <button type="button" id="logout-btn" class="secondary">Sair</button>
+      </header>
+
+      <section class="card global-card">
+        <label class="switch-row">
+          <span><strong>IA ligada (todos os canais)</strong></span>
+          <input type="checkbox" id="global-toggle" />
+        </label>
+        <p class="muted small">Desligado = paciente pode escrever, mas o bot não responde.</p>
+      </section>
+
+      <section class="card">
+        <div class="row-between">
+          <h2>Canais</h2>
+          <button type="button" id="new-agent-btn">+ Novo agente</button>
+        </div>
+        <div id="agents-table-wrap"></div>
+      </section>
+    </div>
+
+    <dialog id="agent-dialog">
+      <form id="agent-form" method="dialog">
+        <h3 id="dialog-title">Novo agente</h3>
+        <input type="hidden" id="edit-route-key" />
+        <label>Nome exibido<input id="field-displayName" required /></label>
+        <label>Account ID<input id="field-accountId" inputmode="numeric" required /></label>
+        <label>Inbox ID<input id="field-inboxId" inputmode="numeric" required /></label>
+        <label>URL do agente<input id="field-agentBaseUrl" placeholder="http://jcpf-agent:3004" required /></label>
+        <label>Chatwoot URL (opcional)<input id="field-chatwootBaseUrl" placeholder="http://rails:3000" /></label>
+        <label>Token Chatwoot (opcional)<input id="field-chatwootToken" type="password" autocomplete="new-password" /></label>
+        <label class="switch-row">
+          <span>Ligado</span>
+          <input type="checkbox" id="field-enabled" checked />
+        </label>
+        <p id="form-error" class="error hidden"></p>
+        <div class="dialog-actions">
+          <button type="button" id="cancel-dialog" class="secondary">Cancelar</button>
+          <button type="submit">Salvar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
